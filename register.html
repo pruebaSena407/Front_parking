@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro | Parqueadero Smart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-900">
+  <main id="main-content" class="mx-auto flex min-h-screen max-w-7xl items-center justify-center px-4 sm:px-6 lg:px-8">
+    <div class="w-full max-w-xl">
+      <a href="index.html" class="mb-6 inline-flex items-center gap-2 font-semibold text-gray-900">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-indigo-600 text-white">P</span>
+        <span>Parqueadero Smart</span>
+      </a>
+      <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+        <h1 class="text-2xl font-bold">Crear cuenta</h1>
+        <p class="mt-2 text-sm text-gray-600">Configura tu parqueadero en minutos.</p>
+
+        <form id="registerForm" class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2" novalidate>
+          <div class="sm:col-span-1">
+            <label for="firstName" class="block text-sm font-medium text-gray-700">Nombre</label>
+            <input id="firstName" name="firstName" type="text" required minlength="2" placeholder="Juan" class="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+            <p class="mt-1 text-xs text-red-600 hidden" data-error-for="firstName"></p>
+          </div>
+          <div class="sm:col-span-1">
+            <label for="lastName" class="block text-sm font-medium text-gray-700">Apellido</label>
+            <input id="lastName" name="lastName" type="text" required minlength="2" placeholder="Pérez" class="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+            <p class="mt-1 text-xs text-red-600 hidden" data-error-for="lastName"></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="email" class="block text-sm font-medium text-gray-700">Correo electrónico</label>
+            <input id="email" name="email" type="email" required placeholder="tu@email.com" class="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+            <p class="mt-1 text-xs text-red-600 hidden" data-error-for="email"></p>
+          </div>
+          <div class="sm:col-span-1">
+            <label for="documentId" class="block text-sm font-medium text-gray-700">Cédula</label>
+            <input id="documentId" name="documentId" type="text" inputmode="numeric" pattern="[0-9]{6,10}" required placeholder="123456789" class="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+            <p class="mt-1 text-xs text-red-600 hidden" data-error-for="documentId"></p>
+          </div>
+          <div class="sm:col-span-1">
+            <label for="vehicleType" class="block text-sm font-medium text-gray-700">Tipo de vehículo</label>
+            <select id="vehicleType" name="vehicleType" required class="mt-2 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+              <option value="">Selecciona una opción</option>
+              <option value="carro">Carro</option>
+              <option value="moto">Moto</option>
+            </select>
+            <p class="mt-1 text-xs text-red-600 hidden" data-error-for="vehicleType"></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="plate" class="block text-sm font-medium text-gray-700">Placa</label>
+            <input id="plate" name="plate" type="text" required placeholder="ABC123 (carro) / ABC12D (moto)" class="mt-2 block w-full uppercase rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+            <p class="mt-1 text-xs text-red-600 hidden" data-error-for="plate"></p>
+          </div>
+          <div class="sm:col-span-1">
+            <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+            <div class="mt-2 relative">
+              <button type="button" id="passwordSelect" class="absolute inset-y-0 right-0 z-10 mr-1 my-1 inline-flex items-center rounded-md border border-gray-300 bg-white px-2 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50">Opciones</button>
+              <input id="password" name="password" type="password" required minlength="6" placeholder="••••••" class="block w-full rounded-md border border-gray-300 px-3 py-2 pr-20 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+              <div id="passwordMenu" class="absolute right-0 mt-2 hidden w-56 overflow-hidden rounded-md border border-gray-200 bg-white shadow-lg">
+                <button type="button" data-password="8" class="block w-full px-3 py-2 text-left text-sm hover:bg-gray-50">Generar contraseña segura (8)</button>
+                <button type="button" data-password="12" class="block w-full px-3 py-2 text-left text-sm hover:bg-gray-50">Generar contraseña segura (12)</button>
+                <button type="button" data-toggle-visibility class="block w-full px-3 py-2 text-left text-sm hover:bg-gray-50">Mostrar/Ocultar</button>
+              </div>
+            </div>
+            <p class="mt-1 text-xs text-red-600 hidden" data-error-for="password"></p>
+          </div>
+          <div class="sm:col-span-1">
+            <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirmar contraseña</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" required minlength="6" placeholder="••••••" class="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+            <p class="mt-1 text-xs text-red-600 hidden" data-error-for="confirmPassword"></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="parkingName" class="block text-sm font-medium text-gray-700">Nombre del parqueadero</label>
+            <input id="parkingName" name="parkingName" type="text" required minlength="3" placeholder="Parqueadero Centro" class="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+            <p class="mt-1 text-xs text-red-600 hidden" data-error-for="parkingName"></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="terms" class="inline-flex items-start gap-2 text-sm text-gray-700">
+              <input id="terms" name="terms" type="checkbox" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" />
+              <span>Acepto los <a href="#" class="text-indigo-600">términos y condiciones</a>.</span>
+            </label>
+            <p class="mt-1 text-xs text-red-600 hidden" data-error-for="terms"></p>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+              Crear cuenta
+            </button>
+          </div>
+        </form>
+
+        <p class="mt-6 text-sm text-gray-600">¿Ya tienes cuenta? <a href="login.html" class="text-indigo-600 hover:text-indigo-500">Ingresar</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/accessibility.js"></script>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const isValid = validateRegisterForm(this);
+      if (!isValid) return;
+      alert('Registro exitoso. Ahora puedes iniciar sesión.');
+      window.location.href = 'login.html';
+    });
+    (function(){
+      const btn = document.getElementById('passwordSelect');
+      const menu = document.getElementById('passwordMenu');
+      const input = document.getElementById('password');
+      const plate = document.getElementById('plate');
+      function generatePassword(length){
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*';
+        let pwd = '';
+        for (let i=0;i<length;i++){ pwd += chars[Math.floor(Math.random()*chars.length)]; }
+        return pwd;
+      }
+      if (btn && menu && input){
+        btn.addEventListener('click', ()=>{ menu.classList.toggle('hidden'); });
+        menu.addEventListener('click', (ev)=>{
+          const target = ev.target.closest('button');
+          if(!target) return;
+          if (target.dataset.password){ input.value = generatePassword(parseInt(target.dataset.password,10)); menu.classList.add('hidden'); input.dispatchEvent(new Event('input')); }
+          if (target.hasAttribute('data-toggle-visibility')){ input.type = input.type === 'password' ? 'text' : 'password'; }
+        });
+        document.addEventListener('click', (ev)=>{ if (!menu.contains(ev.target) && ev.target !== btn) { menu.classList.add('hidden'); } });
+      }
+      if (plate){ plate.addEventListener('input', ()=>{ plate.value = plate.value.toUpperCase(); }); }
+    })();
+  </script>
+</body>
+</html>
+
+

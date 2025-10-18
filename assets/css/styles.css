@@ -1,0 +1,66 @@
+/* Estilos adicionales sobre Tailwind si se requiere */
+
+/* Helper para animaciones sutiles */
+.fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Accesibilidad */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Alto contraste (legible) */
+.a11y-contrast body { background-color: #ffffff !important; color: #000000 !important; }
+.a11y-contrast .bg-white, .a11y-contrast .bg-gray-50 { background-color: #ffffff !important; }
+.a11y-contrast .text-gray-600, .a11y-contrast .text-gray-700, .a11y-contrast .text-gray-800, .a11y-contrast .text-gray-900 { color: #000000 !important; }
+.a11y-contrast a { color: #000000 !important; text-decoration: underline !important; text-underline-offset: 2px; }
+/* Botones y primarios -> negro alto contraste */
+.a11y-contrast .bg-indigo-600 { background-color: #000000 !important; }
+.a11y-contrast .hover\:bg-indigo-500:hover { background-color: #000000 !important; }
+.a11y-contrast .text-white { color: #ffffff !important; }
+/* Bordes y campos */
+.a11y-contrast input, .a11y-contrast select, .a11y-contrast textarea { color: #000000 !important; background-color: #ffffff !important; border-color: #000000 !important; }
+.a11y-contrast .border-gray-200, .a11y-contrast .border-gray-300 { border-color: #000000 !important; }
+/* Barras y acentos primarios */
+.a11y-contrast .ring-indigo-600, .a11y-contrast .focus-visible\:outline-indigo-600, .a11y-contrast .focus\:outline-indigo-600 { outline-color: #000000 !important; }
+.a11y-contrast .text-indigo-600 { color: #000000 !important; }
+
+/* Texto grande */
+.a11y-text-lg { font-size: 18px; }
+.a11y-text-lg body { font-size: 1.125rem; }
+
+/* Subrayar enlaces */
+.a11y-underline-links a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Enfoque visible siempre */
+.a11y-focus-visible :focus { outline: 3px solid #ef4444 !important; outline-offset: 2px; }
+
+/* Reducir animaciones */
+.a11y-reduce-motion *, .a11y-reduce-motion *::before, .a11y-reduce-motion *::after { transition: none !important; animation: none !important; }
+
+/* Fuente para dislexia: usa una pila segura de fuentes accesibles */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: local('OpenDyslexic');
+  font-display: swap;
+}
+.a11y-dyslexic body { font-family: OpenDyslexic, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji' !important; }
+/* Fuente legible general */
+html, body { font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+
+
+
