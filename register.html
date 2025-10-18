@@ -59,8 +59,9 @@
           <div class="sm:col-span-1">
             <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
             <div class="mt-2 relative">
-              <button type="button" id="passwordSelect" class="absolute inset-y-0 right-0 z-10 mr-1 my-1 inline-flex items-center rounded-md border border-gray-300 bg-white px-2 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50">Opciones</button>
-              <input id="password" name="password" type="password" required minlength="6" placeholder="••••••" class="block w-full rounded-md border border-gray-300 px-3 py-2 pr-20 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+              <button type="button" id="passwordSelect" class="absolute inset-y-0 right-8 z-10 mr-1 my-1 inline-flex items-center rounded-md border border-gray-300 bg-white px-2 text-xs font-medium text-gray-700 shadow-sm hover:bg-gray-50">Opciones</button>
+              <button type="button" id="registerPasswordEye" aria-label="Mostrar contraseña" class="absolute inset-y-0 right-0 my-1 mr-1 inline-flex items-center rounded-md px-2 text-gray-600 hover:text-gray-900">👁️</button>
+              <input id="password" name="password" type="password" required minlength="6" placeholder="••••••" class="block w-full rounded-md border border-gray-300 px-3 py-2 pr-24 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
               <div id="passwordMenu" class="absolute right-0 mt-2 hidden w-56 overflow-hidden rounded-md border border-gray-200 bg-white shadow-lg">
                 <button type="button" data-password="8" class="block w-full px-3 py-2 text-left text-sm hover:bg-gray-50">Generar contraseña segura (8)</button>
                 <button type="button" data-password="12" class="block w-full px-3 py-2 text-left text-sm hover:bg-gray-50">Generar contraseña segura (12)</button>
@@ -71,14 +72,13 @@
           </div>
           <div class="sm:col-span-1">
             <label for="confirmPassword" class="block text-sm font-medium text-gray-700">Confirmar contraseña</label>
-            <input id="confirmPassword" name="confirmPassword" type="password" required minlength="6" placeholder="••••••" class="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+            <div class="relative mt-2">
+              <input id="confirmPassword" name="confirmPassword" type="password" required minlength="6" placeholder="••••••" class="block w-full rounded-md border border-gray-300 px-3 py-2 pr-10 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+              <button type="button" id="registerConfirmEye" aria-label="Mostrar contraseña" class="absolute inset-y-0 right-0 my-1 mr-1 inline-flex items-center rounded-md px-2 text-gray-600 hover:text-gray-900">👁️</button>
+            </div>
             <p class="mt-1 text-xs text-red-600 hidden" data-error-for="confirmPassword"></p>
           </div>
-          <div class="sm:col-span-2">
-            <label for="parkingName" class="block text-sm font-medium text-gray-700">Nombre del parqueadero</label>
-            <input id="parkingName" name="parkingName" type="text" required minlength="3" placeholder="Parqueadero Centro" class="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" />
-            <p class="mt-1 text-xs text-red-600 hidden" data-error-for="parkingName"></p>
-          </div>
+          
           <div class="sm:col-span-2">
             <label for="terms" class="inline-flex items-start gap-2 text-sm text-gray-700">
               <input id="terms" name="terms" type="checkbox" class="mt-1 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" />
@@ -112,6 +112,9 @@
       const btn = document.getElementById('passwordSelect');
       const menu = document.getElementById('passwordMenu');
       const input = document.getElementById('password');
+      const confirmInput = document.getElementById('confirmPassword');
+      const confirmEye = document.getElementById('registerConfirmEye');
+      const pwdEye = document.getElementById('registerPasswordEye');
       const plate = document.getElementById('plate');
       function generatePassword(length){
         const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*';
@@ -128,6 +131,20 @@
           if (target.hasAttribute('data-toggle-visibility')){ input.type = input.type === 'password' ? 'text' : 'password'; }
         });
         document.addEventListener('click', (ev)=>{ if (!menu.contains(ev.target) && ev.target !== btn) { menu.classList.add('hidden'); } });
+      }
+      if (pwdEye && input){
+        pwdEye.addEventListener('click', ()=>{
+          const visible = input.type === 'text';
+          input.type = visible ? 'password' : 'text';
+          pwdEye.setAttribute('aria-label', visible ? 'Mostrar contraseña' : 'Ocultar contraseña');
+        });
+      }
+      if (confirmEye && confirmInput){
+        confirmEye.addEventListener('click', ()=>{
+          const visible = confirmInput.type === 'text';
+          confirmInput.type = visible ? 'password' : 'text';
+          confirmEye.setAttribute('aria-label', visible ? 'Mostrar contraseña' : 'Ocultar contraseña');
+        });
       }
       if (plate){ plate.addEventListener('input', ()=>{ plate.value = plate.value.toUpperCase(); }); }
     })();

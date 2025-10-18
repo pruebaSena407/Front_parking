@@ -62,7 +62,6 @@ function validateRegisterForm(form) {
   const plate = form.querySelector('#plate');
   const password = form.querySelector('#password');
   const confirmPassword = form.querySelector('#confirmPassword');
-  const parkingName = form.querySelector('#parkingName');
   const terms = form.querySelector('#terms');
 
   if (!firstName.value.trim() || firstName.value.trim().length < 2) {
@@ -150,12 +149,7 @@ function validateRegisterForm(form) {
     setFieldError(confirmPassword, '');
   }
 
-  if (!parkingName.value.trim() || parkingName.value.trim().length < 3) {
-    setFieldError(parkingName, 'Ingresa el nombre del parqueadero (mínimo 3 caracteres)');
-    valid = false;
-  } else {
-    setFieldError(parkingName, '');
-  }
+  // Campo de parqueadero eliminado del formulario
 
   if (!terms.checked) {
     setFieldError(terms, 'Debes aceptar los términos');
